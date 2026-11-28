@@ -86,6 +86,15 @@ mkdir -p "$(dirname "$payload_app")"
 rm -rf "$payload_app/_CodeSignature"
 rm -f "$payload_app/embedded.mobileprovision"
 
+# FileDock: one developer App ID cannot cover the Save action's own bundle,
+# so the sideloaded ipa ships without PlugIns unless the signer has a
+# wildcard profile. Off by default for upstream parity; build-ipa.yml turns
+# it on.
+if [[ "$kind" == ipa && "${FILEDOCK_NO_EXTENSIONS:-0}" == "1" ]]; then
+    rm -rf "$payload_app/PlugIns"
+    echo "FileDock: dropped PlugIns (single App ID build)"
+fi
+
 bash "$(dirname "$0")/sign-extensions.sh" "$payload_app" "$kind"
 if [[ "$kind" == tipa ]]; then
     template="$app_entitlements"

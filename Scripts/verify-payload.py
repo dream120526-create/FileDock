@@ -75,17 +75,20 @@ def main():
     minimum = wanted["MinimumOSVersion"]
     binary(app / "Fila", entitlements(template, group), minimum)
     action = app / "PlugIns/FilaSaveAction.appex"
-    template = "AppGroup.entitlements" if kind == "ipa" else "FilaSaveAction.entitlements"
-    binary(action / "FilaSaveAction", entitlements(template, group), minimum)
-    action_info = plistlib.loads((action / "Info.plist").read_bytes())
-    for key in ("CFBundleShortVersionString", "CFBundleVersion", "FilaAppGroupIdentifier", "MinimumOSVersion"):
-        if action_info.get(key) != info.get(key):
-            raise ValueError(f"Save action {key} differs from containing app")
-    if action_info.get("CFBundleIdentifier") != "com.filedock.app.saveaction":
-        raise ValueError("Save action bundle identity is wrong")
-    if action_info.get("NSExtension", {}).get("NSExtensionPointIdentifier") != "com.apple.ui-services":
-        raise ValueError("Save action extension point is wrong")
-    for folder, folder_minimum in ((app / "Frameworks", minimum), (action / "Frameworks", minimum)):
+    folders = [(app / "Frameworks", minimum)]
+    if action.exists():
+        template = "AppGroup.entitlements" if kind == "ipa" else "FilaSaveAction.entitlements"
+        binary(action / "FilaSaveAction", entitlements(template, group), minimum)
+        action_info = plistlib.loads((action / "Info.plist").read_bytes())
+        for key in ("CFBundleShortVersionString", "CFBundleVersion", "FilaAppGroupIdentifier", "MinimumOSVersion"):
+            if action_info.get(key) != info.get(key):
+                raise ValueError(f"Save action {key} differs from containing app")
+        if action_info.get("CFBundleIdentifier") != "com.filedock.app.saveaction":
+            raise ValueError("Save action bundle identity is wrong")
+        if action_info.get("NSExtension", {}).get("NSExtensionPointIdentifier") != "com.apple.ui-services":
+            raise ValueError("Save action extension point is wrong")
+        folders.append((action / "Frameworks", minimum))
+    for folder, folder_minimum in folders:
         for library in folder.glob("*.dylib"):
             binary(library, {}, folder_minimum)
         for framework in folder.glob("*.framework"):

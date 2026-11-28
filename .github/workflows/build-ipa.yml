@@ -22,6 +22,8 @@ concurrency:
 
 env:
   BUILD_NUMBER_FLOOR: "100"
+  # 单 App ID 签不了 Save action 自带的 bundle，默认出无扩展包。
+  FILEDOCK_NO_EXTENSIONS: "1"
 
 jobs:
   ipa:
