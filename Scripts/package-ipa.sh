@@ -95,7 +95,11 @@ if [[ "$kind" == ipa && "${FILEDOCK_NO_EXTENSIONS:-0}" == "1" ]]; then
     echo "FileDock: dropped PlugIns (single App ID build)"
 fi
 
-bash "$(dirname "$0")/sign-extensions.sh" "$payload_app" "$kind"
+if [[ "$kind" == ipa && "${FILEDOCK_NO_EXTENSIONS:-0}" == "1" ]]; then
+    :
+else
+    bash "$(dirname "$0")/sign-extensions.sh" "$payload_app" "$kind"
+fi
 if [[ "$kind" == tipa ]]; then
     template="$app_entitlements"
 else
