@@ -108,7 +108,7 @@ DEVICE_PASSWORD     ?= alpine
 CONTROL_TEMPLATE    := $(ROOT_DIR)/Packaging/DEBIAN/control
 ENTITLEMENTS        := $(ROOT_DIR)/Packaging/Fila.entitlements
 DAEMON_ENTITLEMENTS := $(ROOT_DIR)/Packaging/Filad.entitlements
-LAUNCH_DAEMON       := $(ROOT_DIR)/Packaging/wiki.qaq.filad.plist
+LAUNCH_DAEMON       := $(ROOT_DIR)/Packaging/com.filedock.app.daemon.plist
 INFO_PLIST_SUPPLEMENT := $(ROOT_DIR)/Packaging/Fila-Info.plist
 
 # Recursively expanded: the sandboxed recipe points XCODEBUILD_DERIVED_DATA

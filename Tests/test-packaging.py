@@ -118,7 +118,7 @@ with tempfile.TemporaryDirectory(prefix="fila-package-test-") as workspace:
         else:
             command = ["bash", SCRIPTS / "package-deb.sh", products / "Fila.app", products / "filad", products / "fila-archive",
                        ROOT / "Packaging/DEBIAN/control", ROOT / "Packaging/Fila.entitlements", ROOT / "Packaging/Filad.entitlements",
-                       ROOT / "Packaging/wiki.qaq.filad.plist", output, "wiki.qaq.fila", version, "iphoneos-arm64", "rootless", "/var/jb"]
+                       ROOT / "Packaging/com.filedock.app.daemon.plist", output, "wiki.qaq.fila", version, "iphoneos-arm64", "rootless", "/var/jb"]
         result = run(command, success=False, env=environment)
         assert "Signed" in result, result  # reached compression, not a stale-input rejection
         assert hashlib.sha256(output.read_bytes()).digest() == previous
