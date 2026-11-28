@@ -11,8 +11,7 @@ on:
         description: 备注（写进 artifact 名旁边的说明，可空）
         required: false
         type: string
-  push:
-    branches: [main]
+  # 调试期只手动触发；跑通后再把 push 打开。
 
 permissions:
   contents: read
