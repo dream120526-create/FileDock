@@ -7,6 +7,16 @@ permissions:
   contents: read
 
 jobs:
+  ubuntu:
+    name: ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Identify runner
+        run: |
+          uname -a
+          echo hello
+
   xcode27:
     name: xcode-27
     runs-on: xcode-27
