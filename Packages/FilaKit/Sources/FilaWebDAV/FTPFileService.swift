@@ -1,3 +1,4 @@
+import FilaBackendKit
 import Foundation
 
 /// One FTP starting directory as a FileService. Paths are relative to the
