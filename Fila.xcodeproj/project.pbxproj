@@ -1332,7 +1332,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Packaging/Fila-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Fila;
+				INFOPLIST_KEY_CFBundleDisplayName = FileDock;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Fila uses your music library to show songs and save the changes you request.";
@@ -1358,7 +1358,7 @@
 					"-Wl,-needed_framework,FilaSMB",
 					"-Wl,-needed_framework,FilaWebDAV",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = NO;
@@ -1378,7 +1378,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Packaging/Fila-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Fila;
+				INFOPLIST_KEY_CFBundleDisplayName = FileDock;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Fila uses your music library to show songs and save the changes you request.";
@@ -1404,7 +1404,7 @@
 					"-Wl,-needed_framework,FilaSMB",
 					"-Wl,-needed_framework,FilaWebDAV",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = NO;
@@ -1420,7 +1420,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.filad;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.daemon;
 				PRODUCT_NAME = filad;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -1436,7 +1436,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.filad;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.daemon;
 				PRODUCT_NAME = filad;
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -1457,8 +1457,8 @@
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Packaging/FilaSaveAction-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Save to Fila";
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.saveaction;
+				INFOPLIST_KEY_CFBundleDisplayName = "Save to FileDock";
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.saveaction;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1478,8 +1478,8 @@
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Packaging/FilaSaveAction-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Save to Fila";
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.saveaction;
+				INFOPLIST_KEY_CFBundleDisplayName = "Save to FileDock";
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.saveaction;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1494,7 +1494,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "wiki.qaq.fila-archive";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.filedock.app.archive";
 				PRODUCT_NAME = "fila-archive";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -1510,7 +1510,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "wiki.qaq.fila-archive";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.filedock.app.archive";
 				PRODUCT_NAME = "fila-archive";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -1537,7 +1537,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.core;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.core;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1565,7 +1565,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.core;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.core;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1593,7 +1593,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.local;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1621,7 +1621,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.local;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1649,7 +1649,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.privileged;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.privileged;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1677,7 +1677,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.privileged;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.privileged;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1705,7 +1705,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.applications;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.applications;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1733,7 +1733,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.applications;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.applications;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1761,7 +1761,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.musiclibrary;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.musiclibrary;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1789,7 +1789,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.musiclibrary;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.musiclibrary;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1817,7 +1817,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.smb;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.smb;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1845,7 +1845,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.webdav;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.webdav;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1873,7 +1873,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.smb;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.smb;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1901,7 +1901,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila.webdav;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app.webdav;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -1922,7 +1922,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Packaging/Fila-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Fila;
+				INFOPLIST_KEY_CFBundleDisplayName = FileDock;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Authenticate before running a terminal session as root.";
@@ -1944,7 +1944,7 @@
 					"-Wl,-needed_framework,FilaSMB",
 					"-Wl,-needed_framework,FilaWebDAV",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app;
 				PRODUCT_NAME = Fila;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = NO;
@@ -1964,7 +1964,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Packaging/Fila-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Fila;
+				INFOPLIST_KEY_CFBundleDisplayName = FileDock;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Authenticate before running a terminal session as root.";
@@ -1986,7 +1986,7 @@
 					"-Wl,-needed_framework,FilaSMB",
 					"-Wl,-needed_framework,FilaWebDAV",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = wiki.qaq.fila;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filedock.app;
 				PRODUCT_NAME = Fila;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTS_MACCATALYST = NO;

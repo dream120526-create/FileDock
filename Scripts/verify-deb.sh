@@ -39,7 +39,7 @@ for payload in \
     "/Applications/Fila.app/PlugIns/FilaSaveAction.appex/FilaSaveAction" \
     "/usr/libexec/filad" \
     "/usr/libexec/fila-archive" \
-    "/Library/LaunchDaemons/wiki.qaq.filad.plist"
+    "/Library/LaunchDaemons/com.filedock.app.daemon.plist"
 do
     grep -F ".$install_prefix$payload" <<<"$contents" >/dev/null || {
         echo "error: package is missing $install_prefix$payload" >&2
@@ -71,7 +71,7 @@ trap 'rm -rf "$payload_root"' EXIT
 dpkg-deb -x "$deb" "$payload_root"
 installed_root="$payload_root$install_prefix"
 installed_app="$installed_root/Applications/Fila.app"
-installed_launchd="$installed_root/Library/LaunchDaemons/wiki.qaq.filad.plist"
+installed_launchd="$installed_root/Library/LaunchDaemons/com.filedock.app.daemon.plist"
 python3 "$(dirname "$0")/verify-payload.py" "$installed_app" deb "$version" "$installed_root/usr/libexec/filad" "$installed_root/usr/libexec/fila-archive"
 bash "$(dirname "$0")/verify-save-action.sh" "$installed_app" deb
 bash "$(dirname "$0")/verify-composition.sh" "$installed_app" full
@@ -103,7 +103,7 @@ expect "App icon" \
 
 expect "LaunchDaemon label" \
     "$(/usr/libexec/PlistBuddy -c 'Print :Label' "$installed_launchd")" \
-    "wiki.qaq.filad"
+    "com.filedock.app.daemon"
 
 for script in postinst prerm postrm; do
     body="$(dpkg-deb -I "$deb" "$script")"
@@ -116,7 +116,7 @@ for script in postinst prerm postrm; do
         echo "error: $script has a word glued to a redirect" >&2
         exit 65
     fi
-    expect "$script daemon label" "$(grep -c '^label=wiki.qaq.filad$' <<<"$body")" "1"
+    expect "$script daemon label" "$(grep -c '^label=com.filedock.app.daemon$' <<<"$body")" "1"
 done
 
 # Every domain the old instance can live in is booted out before bootstrap:

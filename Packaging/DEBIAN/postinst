@@ -24,7 +24,7 @@ find_tool() {
 # can then make nothing beside it. A level that exists is left as it is, and
 # a symlink is never followed: mobile could plant one to have root hand it
 # some other directory.
-app_data=/var/mobile/Documents/wiki.qaq.fila
+app_data=/var/mobile/Documents/com.filedock.app
 mobile_dir() {
     if [ -L "$1" ]; then
         return 1
@@ -45,7 +45,7 @@ done
 # space before a redirect turns `system/<id> 2>/dev/null` into
 # `system/<id>2>/dev/null`: still valid sh, so `sh -n` passes, but launchctl is
 # handed the wrong label and its errors are no longer silenced.
-label=wiki.qaq.filad
+label=com.filedock.app.daemon
 launch_plist="@PREFIX@/Library/LaunchDaemons/$label.plist"
 
 # Whether launchd holds the daemon in any domain it can land in.

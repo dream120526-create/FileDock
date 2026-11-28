@@ -5,7 +5,7 @@
 # forwards a local port to the device's sshd, which is how a VM guest or a
 # phone on a cable is reachable without either of them having an address.
 #
-#   Scripts/install-device.sh build/Packages/wiki.qaq.fila_0.1.0_iphoneos-arm64.deb
+#   Scripts/install-device.sh build/Packages/com.filedock.app_0.1.0_iphoneos-arm64.deb
 #
 # Overridable: DEVICE_HOST, DEVICE_PORT, DEVICE_USER, DEVICE_PASSWORD.
 # Without DEVICE_PASSWORD the usual ssh key path is used.
@@ -94,7 +94,7 @@ trap 'exit 143' TERM
 # bootstrap from dpkg instead of guessing a rootless or roothide prefix.
 remote_directory="$(run_sudo '
     set -eu
-    if ! daemon="$(dpkg -L wiki.qaq.fila | grep "/usr/libexec/filad$")" || [ ! -f "$daemon" ]; then
+    if ! daemon="$(dpkg -L com.filedock.app | grep "/usr/libexec/filad$")" || [ ! -f "$daemon" ]; then
         echo "error: cannot locate the installed Fila daemon; install Fila before using this updater" >&2
         exit 1
     fi
@@ -148,5 +148,5 @@ remote_directory=
 
 if [[ "${2:-}" == --launch ]]; then
     echo "==> opening Fila"
-    run_remote "uiopen --bundleid wiki.qaq.fila"
+    run_remote "uiopen --bundleid com.filedock.app"
 fi

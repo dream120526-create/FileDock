@@ -51,7 +51,7 @@ app="$payload_root/Payload/Fila.app"
 info="$app/Info.plist"
 plist_value() { /usr/libexec/PlistBuddy -c "Print :$1" "$info" 2>/dev/null || true; }
 
-expect "CFBundleIdentifier" "$(plist_value CFBundleIdentifier)" "wiki.qaq.fila"
+expect "CFBundleIdentifier" "$(plist_value CFBundleIdentifier)" "com.filedock.app"
 expect "CFBundleShortVersionString" "$(plist_value CFBundleShortVersionString)" "$version"
 
 # The icon is two halves and shipping one of them shows a blank tile: actool
@@ -92,7 +92,7 @@ else
     for entitlement in platform-application com.apple.private.security.no-sandbox \
         com.apple.private.security.storage.AppBundles com.apple.private.security.storage.AppDataContainers \
         com.apple.private.InstallCoordination.allowed com.apple.private.InstallCoordination.uninstall \
-        wiki.qaq.fila.client com.apple.security.exception.mach-lookup.global-name
+        com.filedock.app.client com.apple.security.exception.mach-lookup.global-name
     do
         grep -Fq "$entitlement" <<<"$entitlements" \
             && fail "ipa executable carries the jailbreak entitlement '$entitlement'; a free developer account cannot sign it"

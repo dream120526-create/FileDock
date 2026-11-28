@@ -56,7 +56,7 @@ esac
 
 app_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app_bundle/Info.plist")"
 bundle_identifier="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app_bundle/Info.plist")"
-[[ "$bundle_identifier" == wiki.qaq.fila && -x "$app_bundle/$app_executable" ]] || {
+[[ "$bundle_identifier" == com.filedock.app && -x "$app_bundle/$app_executable" ]] || {
     echo "error: unexpected app identity" >&2
     exit 65
 }

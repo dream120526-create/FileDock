@@ -59,7 +59,7 @@ def main():
             raise ValueError(f"installed-device artifact or invalid bundle symlink: {path}")
     info = plistlib.loads((app / "Info.plist").read_bytes())
     wanted = {
-        "CFBundleIdentifier": "wiki.qaq.fila", "CFBundleExecutable": "Fila",
+        "CFBundleIdentifier": "com.filedock.app", "CFBundleExecutable": "Fila",
         "CFBundleShortVersionString": version,
         "CFBundleVersion": setting("Version.xcconfig", "CURRENT_PROJECT_VERSION"),
         "MinimumOSVersion": setting("Base.xcconfig", "IPHONEOS_DEPLOYMENT_TARGET"),
@@ -81,7 +81,7 @@ def main():
     for key in ("CFBundleShortVersionString", "CFBundleVersion", "FilaAppGroupIdentifier", "MinimumOSVersion"):
         if action_info.get(key) != info.get(key):
             raise ValueError(f"Save action {key} differs from containing app")
-    if action_info.get("CFBundleIdentifier") != "wiki.qaq.fila.saveaction":
+    if action_info.get("CFBundleIdentifier") != "com.filedock.app.saveaction":
         raise ValueError("Save action bundle identity is wrong")
     if action_info.get("NSExtension", {}).get("NSExtensionPointIdentifier") != "com.apple.ui-services":
         raise ValueError("Save action extension point is wrong")

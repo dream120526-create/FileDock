@@ -7,8 +7,8 @@ import Foundation
 /// operations below, and `PeerAuthenticator` decides whether it may ask at all.
 public enum FilaProtocol {
     public static let version: UInt64 = 1
-    public static let serviceName = "wiki.qaq.fila.service"
-    public static let clientEntitlement = "wiki.qaq.fila.client"
+    public static let serviceName = "com.filedock.app.service"
+    public static let clientEntitlement = "com.filedock.app.client"
 
     /// Resolved against the install root the daemon itself runs from, so one
     /// list covers roothide's randomized bootstrap and the fixed rootless

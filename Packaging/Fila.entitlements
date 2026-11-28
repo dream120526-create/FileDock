@@ -40,7 +40,7 @@
 	<key>com.apple.security.application-groups</key>
 	<array><string>$(APP_GROUP_IDENTIFIER)</string></array>
 	<key>application-identifier</key>
-	<string>wiki.qaq.fila</string>
+	<string>com.filedock.app</string>
 	<key>com.apple.security.iokit-user-client-class</key>
 	<array>
 		<string>AGXCommandQueue</string>
@@ -97,7 +97,7 @@
 	</array>
 	<key>com.apple.security.exception.mach-lookup.global-name</key>
 	<array>
-		<string>wiki.qaq.fila.service</string>
+		<string>com.filedock.app.service</string>
 		<!-- IconServices rendering and cache lookup, used by application icons. -->
 		<string>com.apple.iconservices</string>
 		<string>com.apple.iconservices.store</string>
@@ -132,7 +132,7 @@
 	<true/>
 	<key>platform-application</key>
 	<true/>
-	<key>wiki.qaq.fila.client</key>
+	<key>com.filedock.app.client</key>
 	<true/>
 	<!--
 		Data-vault storage classes — the same list as `Filad.entitlements`,

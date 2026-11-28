@@ -1,0 +1,77 @@
+name: Build unsigned IPA
+
+# FileDock: 只出侧载用的未签名 ipa。上游 ci.yml 的 deb / tipa / floor-audit
+# 三个 job 在 FileDock 这一期用不上，原文件已挪到 Documentation/upstream-workflows/
+# 留档，不再触发。
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 备注（写进 artifact 名旁边的说明，可空）
+        required: false
+        type: string
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: filedock-ipa-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  BUILD_NUMBER_FLOOR: "100"
+
+jobs:
+  ipa:
+    name: compile (sandboxed composition)
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - name: Configure build paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SANDBOX_DERIVED_DATA=$RUNNER_TEMP/filedock-sandboxed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 27.1
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install packaging tools
+        run: brew install ldid dpkg
+
+      - name: Pin the build number to this run
+        shell: bash
+        run: |
+          set -euo pipefail
+          make set-version VERSION="$(make --no-print-directory print-version)" \
+            BUILD="$(( GITHUB_RUN_NUMBER + BUILD_NUMBER_FLOOR ))"
+
+      - name: Compile the sandboxed composition
+        run: make compile-sandboxed SANDBOX_DERIVED_DATA="$SANDBOX_DERIVED_DATA"
+
+      - name: Package and verify the .ipa
+        run: make _packages-sandboxed SANDBOX_DERIVED_DATA="$SANDBOX_DERIVED_DATA"
+
+      - name: Write checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(make --no-print-directory print-version)"
+          cd build/Packages
+          shasum -a 256 "Fila_${version}.ipa" | tee SHA256SUMS.ipa
+
+      - name: Upload unsigned ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: filedock-ipa
+          path: build/Packages/
+          if-no-files-found: error
+          retention-days: 30

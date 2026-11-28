@@ -61,7 +61,7 @@ fi
 
 app_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app_bundle/Info.plist")"
 bundle_identifier="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app_bundle/Info.plist")"
-[[ "$bundle_identifier" == wiki.qaq.fila && -x "$app_bundle/$app_executable" ]] || {
+[[ "$bundle_identifier" == com.filedock.app && -x "$app_bundle/$app_executable" ]] || {
     echo "error: unexpected app identity" >&2
     exit 65
 }
@@ -90,7 +90,7 @@ debian="$staging/DEBIAN"
 installed_app="$staging$install_prefix/Applications/Fila.app"
 installed_daemon="$staging$install_prefix/usr/libexec/filad"
 installed_helper="$staging$install_prefix/usr/libexec/fila-archive"
-installed_plist="$staging$install_prefix/Library/LaunchDaemons/wiki.qaq.filad.plist"
+installed_plist="$staging$install_prefix/Library/LaunchDaemons/com.filedock.app.daemon.plist"
 mkdir -p "$debian" "$(dirname "$installed_app")" "$(dirname "$installed_daemon")" "$(dirname "$installed_plist")"
 /usr/bin/ditto "$app_bundle" "$installed_app"
 /usr/bin/ditto "$daemon_binary" "$installed_daemon"
@@ -144,11 +144,11 @@ storage_classes="$(sed -n 's|.*<key>\(com\.apple\.private\.security\.storage\.[^
 # platform and no-sandbox entitlements (`PeerAuthenticator`), so a build that
 # lost one would ship an app the daemon silently refuses to serve; the rest
 # fail quieter still, as one screen or one folder that does not work.
-for entitlement in platform-application com.apple.private.security.no-sandbox $storage_classes wiki.qaq.fila.client com.apple.private.InstallCoordination.allowed com.apple.private.InstallCoordination.uninstall; do
+for entitlement in platform-application com.apple.private.security.no-sandbox $storage_classes com.filedock.app.client com.apple.private.InstallCoordination.allowed com.apple.private.InstallCoordination.uninstall; do
     require_true "$app_signed_entitlements" "$entitlement"
 done
 python3 "$(dirname "$0")/verify-icon-entitlements.py" "$app_signed_entitlements"
-[[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.exception.mach-lookup.global-name:0' "$app_signed_entitlements")" == wiki.qaq.fila.service ]] || {
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.exception.mach-lookup.global-name:0' "$app_signed_entitlements")" == com.filedock.app.service ]] || {
     echo "error: app is missing the daemon mach lookup entitlement" >&2
     exit 65
 }

@@ -27,7 +27,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>wiki.qaq.fila</string>
+			<string>com.filedock.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>fila</string>

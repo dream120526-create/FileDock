@@ -19,4 +19,4 @@ ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 
 // Shared documents exported by the app and its File Provider extension.
 // Override in Developer*.xcconfig when provisioning a different App Group.
-APP_GROUP_IDENTIFIER = group.wiki.qaq.fila
+APP_GROUP_IDENTIFIER = group.com.filedock.app

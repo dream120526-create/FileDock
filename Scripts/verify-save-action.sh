@@ -7,7 +7,7 @@ action="$app/PlugIns/FilaSaveAction.appex"
 fail() { echo "error: $*" >&2; exit 65; }
 value() { /usr/libexec/PlistBuddy -c "Print :$2" "$1" 2>/dev/null || true; }
 [[ -x "$action/FilaSaveAction" ]] || fail 'embedded Save action executable is missing'
-[[ "$(value "$action/Info.plist" CFBundleIdentifier)" == wiki.qaq.fila.saveaction ]] || fail 'save action bundle identity is wrong'
+[[ "$(value "$action/Info.plist" CFBundleIdentifier)" == com.filedock.app.saveaction ]] || fail 'save action bundle identity is wrong'
 for key in CFBundleShortVersionString CFBundleVersion FilaAppGroupIdentifier; do
     [[ -n "$(value "$app/Info.plist" "$key")" ]] || fail "empty app $key"
     [[ "$(value "$app/Info.plist" "$key")" == "$(value "$action/Info.plist" "$key")" ]] || fail "save action $key differs from containing app"
@@ -32,7 +32,7 @@ with open(sys.argv[1], "rb") as stream:
     value = plistlib.load(stream)
 expected = {"com.apple.security.application-groups": [sys.argv[3]]}
 if sys.argv[2] in ("deb", "tipa"):
-    expected["application-identifier"] = "wiki.qaq.fila.saveaction"
+    expected["application-identifier"] = "com.filedock.app.saveaction"
 elif sys.argv[2] != "ipa":
     raise SystemExit("error: unsupported package kind")
 if value != expected:

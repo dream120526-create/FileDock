@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>wiki.qaq.filad</string>
+	<string>com.filedock.app.daemon</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>@PREFIX@/usr/libexec/filad</string>
@@ -17,7 +17,7 @@
 	<integer>18</integer>
 	<key>MachServices</key>
 	<dict>
-		<key>wiki.qaq.fila.service</key>
+		<key>com.filedock.app.service</key>
 		<true/>
 	</dict>
 	<!-- Nothing may inject into the process that hands out root descriptors. -->
